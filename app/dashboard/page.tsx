@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+// import { getSession } from "@/lib/auth-client";
 import { prisma } from "@/lib/prisma";
 import { CollegeCard } from "@/components/colleges/CollegeCard";
 import { EmptyState } from "@/components/shared/EmptyState";
 
 export default async function DashboardPage() {
-  const session = await auth();
+  const session = await getSession();
   if (!session?.user?.email) redirect("/login");
   const user = await prisma.user.findUnique({ where: { email: session.user.email } });
   if (!user) redirect("/login");
