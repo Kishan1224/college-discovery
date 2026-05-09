@@ -1,0 +1,4 @@
+export interface Course{ id:string; name:string; shortName:string; duration:string; fees:number; seats:number; level:string; }
+export interface Review{ id:string; author:string; rating:number; title:string; content:string; batch:string; course:string; helpful:number; createdAt:string; }
+export interface College{ id:string; name:string; slug:string; shortName:string; location:string; city:string; state:string; type:string; established:number; description:string; imageUrl:string; bannerUrl:string; website?:string|null; email?:string|null; phone?:string|null; accreditation:string; rating:number; totalReviews:number; annualFees:number; placementPercent:number; avgPackage:number; highestPackage:number; topRecruiters:string[]; facilities:string[]; ranking?:number|null; courses?:Course[]; reviews?:Review[]; }
+export interface PaginatedCollegesResponse { colleges:College[]; total:number; page:number; totalPages:number; hasNext:boolean; hasPrev:boolean; }
